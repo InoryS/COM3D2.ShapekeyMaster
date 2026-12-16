@@ -11,6 +11,7 @@ using System.IO;
 using System.Linq;
 using System.Security;
 using System.Security.Permissions;
+using System.Threading;
 using System.Windows.Forms;
 using UnityEngine;
 
@@ -28,9 +29,6 @@ namespace ShapeKeyMaster
 		internal static ManualLogSource PluginLogger => Instance.Logger;
 
 		public static bool EnableGui { get; internal set; }
-
-		private static readonly SaveFileDialog FileSave = new SaveFileDialog();
-		private static readonly OpenFileDialog FileOpen = new OpenFileDialog();
 
 		private const string IconBase64 = "iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANRSURBVEhLzVZdK6RhGL6G8TFjFTOrEWnGiRgRocmhA2rbAzmwp+IfOPMLHDsnKaG2FA5WkhSJspPPGSTyEWYyFsn4Zp/rnvfVDLNrD2amverufZ73fue+nvvrmdsA4JOSz0psSqxKTEqSlMQCz0qCSn4p8Sk5UwJ7RUVF8+rqquclTpifn/9JDsXlIKGLLzRd3ECHyMWQflH7H2SONwwGw1fmyhzaJgQmEsaqQP4FSYkkE/xfhEtLS+jt7UVXVxdGRkZwcnKiaaLD7Xajr68PT09Pst/Z2UFPTw8WFxdlT/yRcG5uDmNjYwgEAsjNzcXm5iYGBgY07Xs8PDxgamoK+/v72N3dhcfjke+Pjo5wf3+vffUBodVqRXt7OxobG5GXl4fb21tN+x480M3NjaxnZ2cxPDwM1W5ITk6Ganp5Txi1p4CnGRoawvX1texpoLOzU9ZEWVmZtnoPhpPGzWYzDg8PkZ+fL/aKi4uRkZGhffWGMDU1FVVVVbLe2tqC3++H3W4XycrKQnl5ueiYS+bl+PhY1XkS6uvrJZSlpaUoKSmRtdFoFELdno6IkObk5MDhcOD09FS8SUlJgc/nE6LKykrxYHp6Gt3d3VJQFxcXsFgsWFtbk9/TOEl5gOXlZUlJYWGh6HREELKq+vv7cXBwgKKiIjQ1NeHu7g6jo6OiJ8nMzIyQtLW1oaOjQ/LL/IUbV/empIOHfIsIQhpOT09HS0uLeMvw0FPmhF7TO3pJfUFBgfxmfX1djIeHbmNjQ56Xl5dYWVmRtY5XQiqvrq7gdDqFTAcPQDC01LNaMzMz5R37jRWZlpYWUYksGB6MeWZUwvFaNCwYgoWgg+FkeNQtL71IsC/Zc8Tk5CTOz8/hcrlgMvF/O4S6ujqRaODfU7Pql+/cDA4OYnt7GzabTTzxer1CWltbi4aGBrlFWIF6mbN9+G1ra6t4+RHUwb9FENLAxMSEEDFc2dnZqKmpEUKCYR8fH8fe3p60CXNcXV0d0Wd/Awn5JGEEHh8fX4LBoLaLHcgV9WpjwsNzEktEJYwnSMhRLlF4JmHoik8MgiQ8U3ehN7SPHxYWFtzqwYEYDg6p8ZxNOZNqg7BdH/U54vMqsSjh2BirYmJ9MGUc8f0AAr8BwP7aKtdTkPoAAAAASUVORK5CYII=";
 
@@ -169,18 +167,31 @@ namespace ShapeKeyMaster
 			}
 		}
 
+		private static string SelectJsonPath(bool save)
+		{
+			// Mono WinForms replaces Unity's synchronization context when constructing a dialog.
+			// Unity needs the original context to resume MagicaCloth 2's async builds.
+			var context = SynchronizationContext.Current;
+			try
+			{
+				using (var dialog = save ? (FileDialog)new SaveFileDialog() : new OpenFileDialog())
+				{
+					dialog.Filter = "json files (*.json)|*.json";
+					dialog.InitialDirectory = Paths.GameRootPath;
+					return dialog.ShowDialog() == DialogResult.OK ? dialog.FileName : null;
+				}
+			}
+			finally
+			{
+				SynchronizationContext.SetSynchronizationContext(context);
+			}
+		}
+
 		internal static void SaveToJson(string path, ShapeKeyDatabase database, bool withPrompt = false)
 		{
 			if (withPrompt)
 			{
-				FileSave.Filter = "json files (*.json)|*.json";
-				FileSave.InitialDirectory = Paths.GameRootPath;
-				FileSave.ShowDialog();
-
-				if (!string.IsNullOrEmpty(FileSave.FileName))
-				{
-					path = FileSave.FileName;
-				}
+				path = SelectJsonPath(save: true);
 			}
 
 			if (!string.IsNullOrEmpty(path))
@@ -193,14 +204,7 @@ namespace ShapeKeyMaster
 		{
 			if (withPrompt)
 			{
-				FileOpen.Filter = "json files (*.json)|*.json";
-				FileOpen.InitialDirectory = Paths.GameRootPath;
-				FileOpen.ShowDialog();
-
-				if (!string.IsNullOrEmpty(FileOpen.FileName))
-				{
-					path = FileOpen.FileName;
-				}
+				path = SelectJsonPath(save: false);
 			}
 
 			if (string.IsNullOrEmpty(path) || !File.Exists(path))
