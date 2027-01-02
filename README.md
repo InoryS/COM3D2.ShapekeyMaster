@@ -4,7 +4,54 @@ Allows to skip Shapekey processing when the condition is not met when ShapeKey c
 
 For example, when vibe is equipped, I want kupa to be applied automatically (use ShapeKey condition), but when it is not equipped, I want other plugins to use kupa shapekey, like yotogi auto kupa.
 
-If you want, download in https://github.com/InoryS/COM3D2.ShapekeyMaster/actions
+## Downloads
+
+Pick the archive matching your game version from the [Releases](../../releases) page:
+
+- `COM3D2.ShapekeyMaster.Plugin-<version>.zip` — for COM3D2 (2.x, Unity 5.6.4, `net35`), plugin DLL `COM3D2.ShapekeyMaster.Plugin.dll`
+- `COM3D25.ShapekeyMaster.Plugin-<version>.zip` — for COM3D2.5 (3.x, Unity 2022.3, `net48`), plugin DLL `COM3D25.ShapekeyMaster.Plugin.dll`
+
+Extract the archive into your game root directory. It installs:
+
+- `BepInEx/plugins/<plugin>.dll` — the plugin
+- `BepInEx/config/ShapekeyMaster/*.json` — the required translation files (the plugin refuses to start without them)
+- `README.md`
+
+`COM3D2.API.dll` (from [COM3D2_Plugins](https://github.com/DeathWeasel1337/COM3D2_Plugins/releases)) is still required under `BepInEx/plugins/` and is not bundled. If you used an older single-DLL build, remove the old `COM3D2.ShapekeyMaster.Plugin.dll` before installing the COM3D2.5 build.
+
+## Build from source
+
+Requires .NET SDK 10+ and internet access to restore NuGet packages.
+
+```bash
+# COM3D2 (2.x, Unity 5.6.4, net35)
+dotnet build ShapekeyMaster.slnx -c COM3D2-Release
+
+# COM3D2.5 (3.x, Unity 2022.3, net48)
+dotnet build ShapekeyMaster.slnx -c COM3D25_UNITY_2022-Release
+```
+
+Outputs:
+
+- `ShapekeyMaster/bin/Release/COM3D2/net35/COM3D2.ShapekeyMaster.Plugin.dll`
+- `ShapekeyMaster/bin/Release/COM3D25/net48/COM3D25.ShapekeyMaster.Plugin.dll`
+
+## Automated releases
+
+`.github/workflows/auto_build.yml` builds both targets on push / pull request to `master` / `main` and uploads the DLLs as artifacts.
+
+`.github/workflows/release.yml` publishes a GitHub Release when a `v*` tag is pushed (or when an existing tag is re-run manually from the Actions tab):
+
+1. Bump `PluginVersion` in `ShapekeyMaster/ShapeKeyMaster.cs`. It is the single source of the version: `BepInPlugin`, `AssemblyVersion` / `FileVersion` and `MyPluginInfo.PLUGIN_VERSION` are all derived from it, and the release workflow rejects a tag whose base version does not match.
+2. Commit and push, then create and push the matching tag, e.g.:
+
+   ```bash
+   git tag v1.8.0
+   git push origin v1.8.0
+   ```
+
+3. Tags with a hyphen (e.g. `v1.8.0-rc1`) are marked as GitHub pre-releases; the base version `1.8.0` must still match `PluginVersion`. Both zip archives are attached to the release. Release notes are rendered in English from `.github/release-notes/template.md` and the commits since the previous tag; add `.github/release-notes/<tag>.md` to provide hand-written notes for a specific tag.
+
 <br>
 <br>
 <br>

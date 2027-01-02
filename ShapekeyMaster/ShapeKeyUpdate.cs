@@ -71,7 +71,7 @@ namespace ShapeKeyMaster
 			WorkOrdersQueue.Enqueue(new UpdateKeysOrder(shapeKeyEntry, doImmediately));
 
 #if DEBUG
-			ShapeKeyMaster.pluginLogger.LogDebug($"Created task {newTask.ID} to handle the change.");
+			ShapeKeyMaster.PluginLogger.LogDebug($"Created task {newTask.ID} to handle the change.");
 #endif
 
 			BootWorker();
@@ -234,7 +234,7 @@ namespace ShapeKeyMaster
 			public bool ExecuteTask()
 			{
 #if DEBUG
-				ShapeKeyMaster.pluginLogger.LogDebug($"{ID} is now executing it's task...");
+				ShapeKeyMaster.PluginLogger.LogDebug($"{ID} is now executing it's task...");
 #endif
 
 				try
@@ -246,7 +246,7 @@ namespace ShapeKeyMaster
 						.ForEach(keyVal =>
 							{
 #if DEBUG
-								ShapeKeyMaster.pluginLogger.LogDebug($"{ID} is updating mesh for category: {keyVal.Key.Category} | Maid: {keyVal.Key.bodyskin.body.maid.status.fullNameJpStyle}");
+								ShapeKeyMaster.PluginLogger.LogDebug($"{ID} is updating mesh for category: {keyVal.Key.Category} | Maid: {keyVal.Key.bodyskin.body.maid.status.fullNameJpStyle}");
 #endif
 
 								keyVal.Key.FixBlendValues();

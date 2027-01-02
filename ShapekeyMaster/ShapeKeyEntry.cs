@@ -228,7 +228,7 @@ namespace ShapeKeyMaster
 
 				deform = value;
 #if DEBUG
-				ShapeKeyMaster.pluginLogger.LogDebug($"{EntryName}: Deform changed, running update!");
+				ShapeKeyMaster.PluginLogger.LogDebug($"{EntryName}: Deform changed, running update!");
 #endif
 				RunUpdate();
 			}
@@ -502,7 +502,7 @@ namespace ShapeKeyMaster
 		private void RunUpdate(string maidPar = null, bool avoidWait = false)
 		{
 #if (DEBUG)
-			ShapeKeyMaster.pluginLogger.LogDebug("Change was detected in the shapekeys. Calling update.");
+			ShapeKeyMaster.PluginLogger.LogDebug("Change was detected in the shapekeys. Calling update.");
 #endif
 
 			if (!constructorDone)
@@ -511,7 +511,7 @@ namespace ShapeKeyMaster
 			}
 
 #if (DEBUG)
-			ShapeKeyMaster.pluginLogger.LogDebug("Constructor found done. Calling.");
+			ShapeKeyMaster.PluginLogger.LogDebug("Constructor found done. Calling.");
 #endif
 
 			if (!string.IsNullOrEmpty(maidPar) && !string.IsNullOrEmpty(maid))
@@ -525,7 +525,7 @@ namespace ShapeKeyMaster
 			ShapeKeyUpdate.UpdateKeys(this, avoidWait);
 
 #if (DEBUG)
-			ShapeKeyMaster.pluginLogger.LogDebug("Finished update.");
+			ShapeKeyMaster.PluginLogger.LogDebug("Finished update.");
 #endif
 		}
 
@@ -569,7 +569,7 @@ namespace ShapeKeyMaster
 						}
 
 #if (DEBUG)
-						ShapeKeyMaster.pluginLogger.LogDebug($"Changed deform value for shapekey entry {key.EntryName}");
+						ShapeKeyMaster.PluginLogger.LogDebug($"Changed deform value for shapekey entry {key.EntryName}");
 #endif
 
 						ShapeKeyUpdate.UpdateKeys(key, true);
@@ -579,7 +579,7 @@ namespace ShapeKeyMaster
 					else
 					{
 #if (DEBUG)
-						ShapeKeyMaster.pluginLogger.LogDebug($"Maid isn't active or shapekey entry disabled. Waiting two seconds and rechecking...");
+						ShapeKeyMaster.PluginLogger.LogDebug($"Maid isn't active or shapekey entry disabled. Waiting two seconds and rechecking...");
 #endif
 
 						yield return new WaitForSecondsRealtime(2);
@@ -589,7 +589,7 @@ namespace ShapeKeyMaster
 				else
 				{
 #if (DEBUG)
-					ShapeKeyMaster.pluginLogger.LogDebug($"Animate was false. Exiting the coroutine.");
+					ShapeKeyMaster.PluginLogger.LogDebug($"Animate was false. Exiting the coroutine.");
 #endif
 
 					break;

@@ -13,6 +13,13 @@
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 
+# CI / release artifacts
+_ci_tools/
+dist/
+release-notes.md
+__pycache__/
+*.pyc
+
 # Build results
 [Dd]ebug/
 [Dd]ebugPublic/

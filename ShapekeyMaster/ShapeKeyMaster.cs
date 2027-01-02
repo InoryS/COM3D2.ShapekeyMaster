@@ -15,15 +15,25 @@ using System.Threading;
 using System.Windows.Forms;
 using UnityEngine;
 
+#if !COM3D25_UNITY_2022
 [module: UnverifiableCode]
 [assembly: SecurityPermission(SecurityAction.RequestMinimum, SkipVerification = true)]
+#endif
 
 namespace ShapeKeyMaster
 {
-	[BepInPlugin("org.krypto5863.com3d2.shapekeymaster", "ShapeKeyMaster", "1.7.2")]
+	[BepInPlugin(PluginGuid, PluginName, PluginVersion)]
 	[BepInDependency(Plugin.PluginGUID)]
 	public class ShapeKeyMaster : BaseUnityPlugin
 	{
+		public const string PluginGuid = "org.krypto5863.com3d2.shapekeymaster";
+		public const string PluginName = "ShapeKeyMaster";
+
+		// Single source of truth for the plugin version:
+		// BepInPlugin metadata reads it, csproj derives the assembly version from it,
+		// and the release workflow validates the git tag against it. Only change it here when releasing.
+		public const string PluginVersion = "1.7.3";
+
 		internal static ShapeKeyMaster Instance { get; private set; }
 
 		internal static ManualLogSource PluginLogger => Instance.Logger;

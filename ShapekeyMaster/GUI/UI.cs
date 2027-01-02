@@ -573,7 +573,7 @@ namespace ShapeKeyMaster.GUI
 				if (GUILayout.Button(ShapeKeyMaster.CurrentLanguage["save"], EmptyGuiLayoutOptions))
 				{
 #if (DEBUG)
-					ShapeKeyMaster.pluginLogger.LogDebug("Saving data to configs now!");
+					ShapeKeyMaster.PluginLogger.LogDebug("Saving data to configs now!");
 #endif
 
 					ShapeKeyMaster.SaveToJson(Paths.ConfigPath + "\\ShapekeyMaster.json", SkDatabase);
@@ -846,7 +846,7 @@ namespace ShapeKeyMaster.GUI
 			if (_tabSelection != 2 && GUILayout.Button("+", GUILayout.Width(40)))
 			{
 #if (DEBUG)
-				ShapeKeyMaster.pluginLogger.LogDebug("I've been clicked! Oh the humanity!!");
+				ShapeKeyMaster.PluginLogger.LogDebug("I've been clicked! Oh the humanity!!");
 #endif
 				var activeGuid = Guid.NewGuid();
 				SkDatabase.Add(new ShapeKeyEntry(activeGuid));
@@ -859,7 +859,7 @@ namespace ShapeKeyMaster.GUI
 			if (_tabSelection != 2 && GUILayout.Button(ShapeKeyMaster.CurrentLanguage["addNewShapekey"], EmptyGuiLayoutOptions))
 			{
 #if (DEBUG)
-				ShapeKeyMaster.pluginLogger.LogDebug("I've been clicked! Oh the humanity!!");
+				ShapeKeyMaster.PluginLogger.LogDebug("I've been clicked! Oh the humanity!!");
 #endif
 				var activeGuid = Guid.NewGuid();
 
@@ -1612,7 +1612,7 @@ namespace ShapeKeyMaster.GUI
 
 		private static void BuildOrderNumControls(ShapeKeyEntry s)
 		{
-			if (Event.current.type == EventType.keyDown
+			if (Event.current.type == EventType.KeyDown
 				&& (Event.current.keyCode == KeyCode.Return || Event.current.keyCode == KeyCode.KeypadEnter)
 				&& UnityEngine.GUI.GetNameOfFocusedControl() == "OrderNumInput")
 			{

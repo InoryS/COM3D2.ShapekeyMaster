@@ -1,0 +1,39 @@
+name: Build
+
+on:
+  push:
+    branches: [ "master", "main" ]
+  pull_request:
+    branches: [ "master", "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.x'
+
+      - name: Build COM3D2 (Unity 5.6.4, net35)
+        run: dotnet build ShapekeyMaster.slnx -c COM3D2-Release
+
+      - name: Publish Artifact (COM3D2)
+        uses: actions/upload-artifact@v7
+        with:
+          name: COM3D2.ShapekeyMaster.Plugin
+          path: ShapekeyMaster/bin/Release/COM3D2/**/COM3D2.ShapekeyMaster.Plugin.dll
+          if-no-files-found: error
+
+      - name: Build COM3D2.5 (Unity 2022.3, net48)
+        run: dotnet build ShapekeyMaster.slnx -c COM3D25_UNITY_2022-Release
+
+      - name: Publish Artifact (COM3D2.5)
+        uses: actions/upload-artifact@v7
+        with:
+          name: COM3D25.ShapekeyMaster.Plugin
+          path: ShapekeyMaster/bin/Release/COM3D25/**/COM3D25.ShapekeyMaster.Plugin.dll
+          if-no-files-found: error

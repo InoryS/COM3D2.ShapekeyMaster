@@ -28,7 +28,7 @@ namespace ShapeKeyMaster
         private static void NotifyOfLoad(ref TMorph __instance)
         {
 #if (DEBUG)
-			ShapeKeyMaster.pluginLogger.LogDebug($"Morph Creation Event @ {__instance.bodyskin.body.maid.status.fullNameJpStyle} :: {__instance.Category}");
+			ShapeKeyMaster.PluginLogger.LogDebug($"Morph Creation Event @ {__instance.bodyskin.body.maid.status.fullNameJpStyle} :: {__instance.Category}");
 #endif
             ShapeKeyUpdate.ListOfActiveMorphs.Add(__instance);
             MorphEvent?.Invoke(null, new MorphEventArgs(__instance));
@@ -41,7 +41,7 @@ namespace ShapeKeyMaster
         private static void NotifyOfUnLoad(ref TMorph __instance)
         {
 #if (DEBUG)
-			ShapeKeyMaster.pluginLogger.LogDebug($"Morph Deletion Event @ {__instance.Category}");
+			ShapeKeyMaster.PluginLogger.LogDebug($"Morph Deletion Event @ {__instance.Category}");
 #endif
             ShapeKeyUpdate.ListOfActiveMorphs.Remove(__instance);
 
@@ -54,7 +54,7 @@ namespace ShapeKeyMaster
         private static void NotifyOfMenuLoad(ref Maid __instance)
         {
 #if (DEBUG)
-			ShapeKeyMaster.pluginLogger.LogDebug($"Menu Change Event @ {__instance.status.fullNameJpStyle}");
+			ShapeKeyMaster.PluginLogger.LogDebug($"Menu Change Event @ {__instance.status.fullNameJpStyle}");
 #endif
             ShapeKeyUpdate.UpdateKeys(__instance.status.fullNameJpStyle);
         }
@@ -64,7 +64,7 @@ namespace ShapeKeyMaster
         private static void NotifyOfClothesMask(ref TBody __instance)
         {
 #if (DEBUG)
-			ShapeKeyMaster.pluginLogger.LogDebug($"Mask Change Event @ {__instance.maid.status.fullNameJpStyle}");
+			ShapeKeyMaster.PluginLogger.LogDebug($"Mask Change Event @ {__instance.maid.status.fullNameJpStyle}");
 #endif
             ClothingMaskChange?.Invoke(null, new ClothingMaskChangeEvent(__instance.maid.status.fullNameJpStyle));
         }
@@ -76,7 +76,7 @@ namespace ShapeKeyMaster
         private static void VerifyBlendValuesBeforeSet(ref TMorph __instance)
         {
 #if DEBUG
-			ShapeKeyMaster.pluginLogger.LogDebug($"Cheking Morph Dic @ {__instance.bodyskin.body.maid.status.fullNameJpStyle} :: {__instance.Category}\n{System.Environment.StackTrace}");
+			ShapeKeyMaster.PluginLogger.LogDebug($"Cheking Morph Dic @ {__instance.bodyskin.body.maid.status.fullNameJpStyle} :: {__instance.Category}\n{System.Environment.StackTrace}");
 #endif
 
 
@@ -146,7 +146,7 @@ namespace ShapeKeyMaster
             }
 
 #if (DEBUG)
-			ShapeKeyMaster.pluginLogger.LogDebug($"Update precheck done @ {__instance.bodyskin.body.maid.status.fullNameJpStyle} :: {__instance.Category}");
+			ShapeKeyMaster.PluginLogger.LogDebug($"Update precheck done @ {__instance.bodyskin.body.maid.status.fullNameJpStyle} :: {__instance.Category}");
 #endif
         }
 
@@ -166,7 +166,7 @@ namespace ShapeKeyMaster
             ExcitementChange?.Invoke(null, new ExcitementChangeEvent(__instance.fullNameJpStyle, __0));
 
 #if (DEBUG)
-			ShapeKeyMaster.pluginLogger.LogDebug($"{__instance.fullNameJpStyle}'s excitement changed to {__instance.currentExcite}! Making changes...");
+			ShapeKeyMaster.PluginLogger.LogDebug($"{__instance.fullNameJpStyle}'s excitement changed to {__instance.currentExcite}! Making changes...");
 #endif
         }
 

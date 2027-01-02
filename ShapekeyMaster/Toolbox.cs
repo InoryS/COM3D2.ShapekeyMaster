@@ -96,7 +96,7 @@ namespace ShapeKeyMaster
 					.GetStockMaidList().Any(m => m.IsMaidActive());
 #if (DEBUG)
 
-			ShapeKeyMaster.pluginLogger.LogDebug("Maids active to edit = " + result);
+			ShapeKeyMaster.PluginLogger.LogDebug("Maids active to edit = " + result);
 #endif
 
 			return result;
@@ -230,7 +230,7 @@ namespace ShapeKeyMaster
 		{
 			var excitement = GetHighestExcitement();
 #if (DEBUG)
-			ShapeKeyMaster.pluginLogger.LogDebug($"Highest excitement found was {excitement}");
+			ShapeKeyMaster.PluginLogger.LogDebug($"Highest excitement found was {excitement}");
 #endif
 			float percent;
 
@@ -245,7 +245,7 @@ namespace ShapeKeyMaster
 
 			var result = (sk.DeformMax - sk.DeformMin) * percent;
 #if (DEBUG)
-			ShapeKeyMaster.pluginLogger.LogDebug($"Yotogi settings were found! Returning a value of : {result + sk.DeformMin}");
+			ShapeKeyMaster.PluginLogger.LogDebug($"Yotogi settings were found! Returning a value of : {result + sk.DeformMin}");
 #endif
 			return result + sk.DeformMin;
 		}
@@ -259,7 +259,7 @@ namespace ShapeKeyMaster
 			if (maids.Any())
 			{
 #if (DEBUG)
-				ShapeKeyMaster.pluginLogger.LogDebug($"Getting highest excitement! We have to query results from this many maids: {maids.Count()}");
+				ShapeKeyMaster.PluginLogger.LogDebug($"Getting highest excitement! We have to query results from this many maids: {maids.Count()}");
 #endif
 
 				return
