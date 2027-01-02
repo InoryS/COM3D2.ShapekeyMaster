@@ -32,7 +32,7 @@ namespace ShapeKeyMaster
 		// Single source of truth for the plugin version:
 		// BepInPlugin metadata reads it, csproj derives the assembly version from it,
 		// and the release workflow validates the git tag against it. Only change it here when releasing.
-		public const string PluginVersion = "1.7.3";
+		public const string PluginVersion = "1.7.4";
 
 		internal static ShapeKeyMaster Instance { get; private set; }
 
